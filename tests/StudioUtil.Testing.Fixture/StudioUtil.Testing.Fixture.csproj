@@ -5,6 +5,6 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="TUnit" Version="1.83.0" />
+    <PackageReference Include="TUnit" Version="1.90.6" />
   </ItemGroup>
 </Project>
