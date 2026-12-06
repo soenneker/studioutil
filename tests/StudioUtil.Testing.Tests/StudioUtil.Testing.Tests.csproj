@@ -8,7 +8,7 @@
   <ItemGroup>
     <PackageReference Include="TUnit" Version="1.90.6" />
     <PackageReference Include="Microsoft.Testing.Platform.ServerMode.Client.Sources" Version="2.5.2" PrivateAssets="all" />
-    <PackageReference Include="Microsoft.CodeAnalysis.CSharp" Version="5.9.0" />
+    <PackageReference Include="Microsoft.CodeAnalysis.CSharp" Version="5.12.0" />
     <Compile Include="../../src/StudioUtil.Contracts/TestModule.cs" Link="Production/TestModule.cs" />
     <Compile Include="../../src/StudioUtil.Worker/TestProcess.cs" Link="Production/TestProcess.cs" />
     <Compile Include="../../src/StudioUtil.Worker/TestProjectBuilder.cs" Link="Production/TestProjectBuilder.cs" />
