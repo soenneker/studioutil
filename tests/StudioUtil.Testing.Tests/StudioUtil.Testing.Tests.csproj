@@ -39,7 +39,7 @@
     <Compile Include="../../src/StudioUtil/Testing/Worker*.cs" />
     <PackageReference Include="Soenneker.Utils.Process" Version="11.0.1643" />
     <PackageReference Include="Soenneker.Hashing.Sha256" Version="11.0.24" />
-    <PackageReference Include="Soenneker.Utils.Json" Version="11.0.2784" />
+    <PackageReference Include="Soenneker.Utils.Json" Version="11.0.2825" />
     <Compile Include="../../src/StudioUtil.Worker/WorkerJsonContext.cs" />
     <Compile Include="../../src/StudioUtil.Worker/RunArtifacts.cs" />
   </ItemGroup>
