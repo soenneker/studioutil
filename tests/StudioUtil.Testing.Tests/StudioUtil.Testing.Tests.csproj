@@ -20,7 +20,7 @@
     <Compile Include="../../src/StudioUtil/Testing/PendingLogBuffer.cs" Link="Production/PendingLogBuffer.cs" />
     <PackageReference Include="Soenneker.Utils.File" Version="11.0.2369" />
     <PackageReference Include="Soenneker.Utils.Directory" Version="11.0.1002" />
-    <PackageReference Include="Microsoft.Extensions.Logging" Version="11.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Logging" Version="11.0.1" />
     <Compile Include="../../src/StudioUtil/Testing/OutputSourceLink.cs" Link="Production/OutputSourceLink.cs" />
     <Compile Include="../../src/StudioUtil/Testing/OutputSourceLinks.cs" Link="Production/OutputSourceLinks.cs" />
     <Compile Include="../../src/StudioUtil/Testing/OutputDisplayWindow.cs" />
