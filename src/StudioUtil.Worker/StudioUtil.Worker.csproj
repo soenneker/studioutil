@@ -15,7 +15,7 @@
     <PackageReference Include="Microsoft.CodeAnalysis.CSharp" Version="5.12.0" />
     <PackageReference Include="Soenneker.Hashing.Sha256" Version="11.0.24" />
     <PackageReference Include="Soenneker.Utils.File" Version="11.0.2372" />
-    <PackageReference Include="Soenneker.Utils.Directory" Version="11.0.1002" />
+    <PackageReference Include="Soenneker.Utils.Directory" Version="11.0.1003" />
     <PackageReference Include="Soenneker.Utils.Json" Version="11.0.2825" />
     <PackageReference Include="Soenneker.Utils.Process" Version="11.0.1643" />
     <PackageReference Include="Soenneker.Utils.PooledStringBuilders" Version="11.0.49" />
