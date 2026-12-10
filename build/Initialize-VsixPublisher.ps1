@@ -30,9 +30,7 @@ $redirect.SetAttribute('oldVersion', "0.0.0.0-$identityVersion")
 $redirect.SetAttribute('newVersion', $identityVersion.ToString())
 
 # Keep the runner's installed SDK intact and retain its private assembly probing paths.
-[void](New-Item -ItemType Directory -Path $OutputDirectory)
-[void](New-Item -ItemType Junction -Path (Join-Path $OutputDirectory 'lib') -Target $lib)
+Copy-Item -LiteralPath $bin -Destination $OutputDirectory -Recurse
 $executable = Join-Path $OutputDirectory 'VsixPublisher.exe'
-Copy-Item -LiteralPath $Publisher -Destination $executable
 $config.Save("$executable.config")
 return $executable
