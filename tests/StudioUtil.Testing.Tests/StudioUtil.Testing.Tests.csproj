@@ -6,7 +6,7 @@
     <LangVersion>latest</LangVersion>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="TUnit" Version="1.90.6" />
+    <PackageReference Include="TUnit" Version="1.91.0" />
     <PackageReference Include="Microsoft.Testing.Platform.ServerMode.Client.Sources" Version="2.5.2" PrivateAssets="all" />
     <PackageReference Include="Microsoft.CodeAnalysis.CSharp" Version="5.12.0" />
     <Compile Include="../../src/StudioUtil.Contracts/TestModule.cs" Link="Production/TestModule.cs" />
