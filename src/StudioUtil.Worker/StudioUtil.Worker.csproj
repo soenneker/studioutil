@@ -16,7 +16,7 @@
     <PackageReference Include="Soenneker.Hashing.Sha256" Version="11.0.25" />
     <PackageReference Include="Soenneker.Utils.File" Version="11.0.2380" />
     <PackageReference Include="Soenneker.Utils.Directory" Version="11.0.1007" />
-    <PackageReference Include="Soenneker.Utils.Json" Version="11.0.2840" />
+    <PackageReference Include="Soenneker.Utils.Json" Version="11.0.2841" />
     <PackageReference Include="Soenneker.Utils.Process" Version="11.0.1651" />
     <PackageReference Include="Soenneker.Utils.PooledStringBuilders" Version="11.0.50" />
   </ItemGroup>
