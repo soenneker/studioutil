@@ -11,7 +11,7 @@
     <Compile Include="../StudioUtil/Testing/ITestSession.cs" Link="ITestSession.cs" />
     <PackageReference Include="Humanizer.Core" Version="3.0.10" />
     <PackageReference Include="Microsoft.Extensions.Logging" Version="11.0.1" />
-    <PackageReference Include="Microsoft.Testing.Platform.ServerMode.Client.Sources" Version="2.5.2" PrivateAssets="all" />
+    <PackageReference Include="Microsoft.Testing.Platform.ServerMode.Client.Sources" Version="2.5.3" PrivateAssets="all" />
     <PackageReference Include="Microsoft.CodeAnalysis.CSharp" Version="5.13.0" />
     <PackageReference Include="Soenneker.Hashing.Sha256" Version="11.0.28" />
     <PackageReference Include="Soenneker.Utils.File" Version="11.0.2403" />
