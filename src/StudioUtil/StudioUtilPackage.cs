@@ -52,5 +52,6 @@ public sealed class StudioUtilPackage : MicrosoftDIToolkitPackage<StudioUtilPack
     {
         await base.InitializeAsync(cancellationToken, progress);
         await TestRunnerCommand.InitializeAsync(this);
+        await RunTestsCommand.InitializeAsync(this);
     }
 }

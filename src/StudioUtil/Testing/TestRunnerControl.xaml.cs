@@ -158,20 +158,39 @@ public partial class TestRunnerControl : UserControl, IDisposable
         UpdateChrome();
     }
 
-    private Task DiscoverAsync() => ExecuteAsync(async token =>
+    internal void StartExplorerRun(string? projectPath) => RunEventAsync(() => DiscoverProjectsAsync(projectPath, run: true));
+
+    private Task DiscoverAsync() => DiscoverProjectsAsync(null, run: false);
+
+    private Task DiscoverProjectsAsync(string? projectPath, bool run) => ExecuteAsync(async token =>
     {
         await InitializeAsync();
         await ThreadHelper.JoinableTaskFactory.SwitchToMainThreadAsync(token);
         if (_dte == null || !_dte.Solution.IsOpen) throw new InvalidOperationException("Open a solution first.");
         _dte.ExecuteCommand("File.SaveAll");
-        var projects = TestSolution.Projects(_dte);
-        await DiscoverCoreAsync(projects, token);
+        var projects = projectPath == null ? TestSolution.Projects(_dte) : new[] { projectPath };
+        var discovered = await DiscoverCoreAsync(projects, token);
         token.ThrowIfCancellationRequested();
-        RemoveTests(t => !projects.Contains(t.Module.ProjectPath, StringComparer.OrdinalIgnoreCase));
+        if (projectPath == null)
+            RemoveTests(t => !projects.Contains(t.Module.ProjectPath, StringComparer.OrdinalIgnoreCase));
+        if (!run) return;
+
+        // Failed projects retain their cached results, but must not run stale binaries.
+        var selected = _cases.Values.Where(t => discovered.Contains(t.Module.ProjectPath)).ToArray();
+        if (selected.Length == 0)
+        {
+            if (_errors == 0) throw new InvalidOperationException("No tests discovered. Select a project that uses Microsoft.Testing.Platform.");
+            return;
+        }
+        Search.Clear();
+        _searchTimer.Stop();
+        ApplySearch();
+        await RunCoreAsync(selected, debug: false, all: true, build: false, token);
     });
 
-    private async Task DiscoverCoreAsync(IReadOnlyList<string> projects, CancellationToken token)
+    private async Task<HashSet<string>> DiscoverCoreAsync(IReadOnlyList<string> projects, CancellationToken token)
     {
+        var discovered = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         foreach (string project in projects)
         {
             token.ThrowIfCancellationRequested();
@@ -194,6 +213,7 @@ public partial class TestRunnerControl : UserControl, IDisposable
                 await FlushUpdatesAsync();
                 token.ThrowIfCancellationRequested();
                 RemoveTests(t => t.Module.ProjectPath.Equals(project, StringComparison.OrdinalIgnoreCase) && !seen.Contains(t.Module.Key + "|" + t.Uid));
+                discovered.Add(project);
             }
             catch (OperationCanceledException) { throw; }
             catch (Exception ex)
@@ -204,6 +224,7 @@ public partial class TestRunnerControl : UserControl, IDisposable
             }
         }
         if (_cases.Count == 0 && _errors == 0) Log("No tests discovered. Projects must opt into Microsoft.Testing.Platform (IsTestingPlatformApplication=true).");
+        return discovered;
     }
 
     internal async Task RunSourceAsync(TestSourceTarget target, bool debug)

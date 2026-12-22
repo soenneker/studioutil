@@ -69,6 +69,7 @@
       <Link>Contracts\%(Filename)%(Extension)</Link>
     </Compile>
     <Compile Include="Commands\TestRunnerCommand.cs" />
+    <Compile Include="Commands\RunTestsCommand.cs" />
     <Compile Include="Commands\DownloadFileCommand.cs" />
     <Compile Include="Commands\CreateNewFilesFromClipboardCommand.cs" />
     <Compile Include="Commands\PasteWithReplaceCommand.cs" />
@@ -153,25 +154,25 @@
     </PackageReference>
     <PackageReference Include="Community.VisualStudio.VSCT" Version="16.0.29.14" PrivateAssets="all" />
     <PackageReference Include="Microsoft.Extensions.Logging">
-      <Version>11.0.0</Version>
+      <Version>11.0.1</Version>
     </PackageReference>
     <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies.net48">
       <Version>1.0.3</Version>
       <PrivateAssets>all</PrivateAssets>
     </PackageReference>
-    <PackageReference Include="Microsoft.VSSDK.BuildTools" Version="18.9.820">
+    <PackageReference Include="Microsoft.VSSDK.BuildTools" Version="18.13.1091">
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
       <PrivateAssets>all</PrivateAssets>
     </PackageReference>
-    <PackageReference Include="Microsoft.VisualStudio.Threading.Analyzers" Version="18.12.1" PrivateAssets="all" />
+    <PackageReference Include="Microsoft.VisualStudio.Threading.Analyzers" Version="18.13.4" PrivateAssets="all" />
     <PackageReference Include="Nito.AsyncEx">
       <Version>5.1.2</Version>
     </PackageReference>
     <PackageReference Include="Serilog">
-      <Version>4.4.0</Version>
+      <Version>4.4.2</Version>
     </PackageReference>
     <PackageReference Include="System.Text.Json">
-      <Version>11.0.0</Version>
+      <Version>11.0.1</Version>
     </PackageReference>
   </ItemGroup>
   <ItemGroup>

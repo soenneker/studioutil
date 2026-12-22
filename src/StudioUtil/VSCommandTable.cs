@@ -31,5 +31,7 @@ namespace StudioUtil
         public const int DownloadFileCommand = 0x0328;
         public const int TestRunnerCommand = 0x0329;
         public const int testRunnerGroup = 0x0330;
+        public const int runTestsGroup = 0x0331;
+        public const int RunTestsCommand = 0x0332;
     }
 }

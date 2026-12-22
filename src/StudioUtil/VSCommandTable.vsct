@@ -10,6 +10,9 @@
 
 	<Commands package="StudioUtil">
 		<Groups>
+            <Group guid="StudioUtil" id="runTestsGroup" priority="0x0400">
+                <Parent guid="guidSHLMainMenu" id="IDM_VS_CTXT_SOLNNODE" />
+            </Group>
             <Group guid="StudioUtil" id="testRunnerGroup" priority="0x1000">
                 <Parent guid="guidSHLMainMenu" id="IDM_VS_MENU_TOOLS" />
             </Group>
@@ -22,6 +25,15 @@
 		</Groups>
 
         <Buttons>
+            <Button guid="StudioUtil" id="RunTestsCommand" priority="0x0100" type="Button">
+                <Parent guid="StudioUtil" id="runTestsGroup" />
+                <Icon guid="ImageCatalogGuid" id="RunTest" />
+                <CommandFlag>IconIsMoniker</CommandFlag>
+                <Strings>
+                    <ButtonText>Run Tests</ButtonText>
+                    <ToolTipText>Run tests with StudioUtil</ToolTipText>
+                </Strings>
+            </Button>
             <Button guid="StudioUtil" id="TestRunnerCommand" priority="0x1000" type="Button">
                 <Parent guid="StudioUtil" id="testRunnerGroup" />
                 <Strings><ButtonText>StudioUtil Tests</ButtonText></Strings>
@@ -80,6 +92,9 @@
 	</Commands>
 
 	<CommandPlacements>
+        <CommandPlacement guid="StudioUtil" id="runTestsGroup" priority="0x0400">
+            <Parent guid="guidSHLMainMenu" id="IDM_VS_CTXT_PROJNODE" />
+        </CommandPlacement>
         <CommandPlacement guid="StudioUtil" id="TestRunnerCommand" priority="0x1100">
             <Parent guid="StudioUtil" id="menuGroup" />
         </CommandPlacement>
@@ -117,6 +132,8 @@
             <IDSymbol name="DownloadFileCommand" value="0x0328" />
             <IDSymbol name="TestRunnerCommand" value="0x0329" />
             <IDSymbol name="testRunnerGroup" value="0x0330" />
+            <IDSymbol name="runTestsGroup" value="0x0331" />
+            <IDSymbol name="RunTestsCommand" value="0x0332" />
 		</GuidSymbol>
 	</Symbols>
 </CommandTable>
