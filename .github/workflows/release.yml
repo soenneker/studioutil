@@ -78,10 +78,5 @@ jobs:
       - name: Publish to Visual Studio Marketplace
         shell: pwsh
         run: |
-          $vswhere = "${env:ProgramFiles(x86)}/Microsoft Visual Studio/Installer/vswhere.exe"
-          $vs = & $vswhere -latest -products '*' -version '[18.0,19.0)' -requires Microsoft.VisualStudio.Component.VSSDK -property installationPath
-          if (!$vs) { throw 'Visual Studio 2026 with the extension SDK is required.' }
-          $publisher = ./build/Initialize-VsixPublisher.ps1 -Publisher "$vs/VSSDK/VisualStudioIntegration/Tools/Bin/VsixPublisher.exe" -OutputDirectory (Join-Path $env:RUNNER_TEMP "marketplace-publisher")
-          & $publisher publish -payload dist/StudioUtil.vsix -publishManifest vs-publish.json -oidc
-          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          ./build/Publish-Extension.ps1 -Payload dist/StudioUtil.vsix
           'Published StudioUtil ${{ needs.build-and-test.outputs.version }} to the Visual Studio Marketplace.' >> $env:GITHUB_STEP_SUMMARY
