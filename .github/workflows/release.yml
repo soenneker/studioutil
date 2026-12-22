@@ -22,6 +22,8 @@ env:
 
 jobs:
   build-and-test:
+    outputs:
+      version: ${{ steps.version.outputs.version }}
     runs-on: windows-2025-vs2026
     timeout-minutes: 30
     defaults:
@@ -38,7 +40,6 @@ jobs:
           $vs = & $vswhere -latest -products '*' -version '[18.0,19.0)' -requires Microsoft.VisualStudio.Component.VSSDK -property installationPath
           if (!$vs) { throw 'Visual Studio 2026 with the extension SDK is required.' }
           "MSBUILD=$vs/MSBuild/Current/Bin/MSBuild.exe" >> $env:GITHUB_ENV
-          "VSIX_PUBLISHER=$vs/VSSDK/VisualStudioIntegration/Tools/Bin/VsixPublisher.exe" >> $env:GITHUB_ENV
       - name: Stamp release version
         id: version
         run: ./build/Set-ReleaseVersion.ps1 -RunNumber $env:GITHUB_RUN_NUMBER -RunAttempt $env:GITHUB_RUN_ATTEMPT
@@ -56,18 +57,31 @@ jobs:
           name: StudioUtil-${{ steps.version.outputs.version }}
           path: src/StudioUtil/bin/Release/StudioUtil.vsix
           if-no-files-found: error
+
+  publish:
+    needs: build-and-test
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: windows-2025-vs2026
+    timeout-minutes: 10
+    environment: marketplace
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: StudioUtil-${{ needs.build-and-test.outputs.version }}
+          path: dist
       - name: Publish to Visual Studio Marketplace
-        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-        env:
-          VS_MARKETPLACE_TOKEN: ${{ secrets.VS_MARKETPLACE_TOKEN }}
+        shell: pwsh
         run: |
-          if (!$env:VS_MARKETPLACE_TOKEN) {
-            Write-Host '::warning::Publishing skipped: configure the VS_MARKETPLACE_TOKEN repository secret.'
-            '### Marketplace publishing skipped' >> $env:GITHUB_STEP_SUMMARY
-            'Add the VS_MARKETPLACE_TOKEN repository secret for the soenneker publisher, then rerun this workflow. The validated VSIX is available in the run artifacts.' >> $env:GITHUB_STEP_SUMMARY
-            exit 0
-          }
-          $publisher = ./build/Initialize-VsixPublisher.ps1 -Publisher $env:VSIX_PUBLISHER -OutputDirectory (Join-Path $env:RUNNER_TEMP "marketplace-publisher")
-          & $publisher publish -payload src/StudioUtil/bin/Release/StudioUtil.vsix -publishManifest vs-publish.json -personalAccessToken $env:VS_MARKETPLACE_TOKEN
+          $vswhere = "${env:ProgramFiles(x86)}/Microsoft Visual Studio/Installer/vswhere.exe"
+          $vs = & $vswhere -latest -products '*' -version '[18.0,19.0)' -requires Microsoft.VisualStudio.Component.VSSDK -property installationPath
+          if (!$vs) { throw 'Visual Studio 2026 with the extension SDK is required.' }
+          $publisher = ./build/Initialize-VsixPublisher.ps1 -Publisher "$vs/VSSDK/VisualStudioIntegration/Tools/Bin/VsixPublisher.exe" -OutputDirectory (Join-Path $env:RUNNER_TEMP "marketplace-publisher")
+          & $publisher publish -payload dist/StudioUtil.vsix -publishManifest vs-publish.json -oidc
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
-          'Published StudioUtil ${{ steps.version.outputs.version }} to the Visual Studio Marketplace.' >> $env:GITHUB_STEP_SUMMARY
+          'Published StudioUtil ${{ needs.build-and-test.outputs.version }} to the Visual Studio Marketplace.' >> $env:GITHUB_STEP_SUMMARY
