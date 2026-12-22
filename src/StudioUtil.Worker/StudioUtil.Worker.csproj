@@ -17,7 +17,7 @@
     <PackageReference Include="Soenneker.Utils.File" Version="11.0.2404" />
     <PackageReference Include="Soenneker.Utils.Directory" Version="11.0.1022" />
     <PackageReference Include="Soenneker.Utils.Json" Version="11.0.2869" />
-    <PackageReference Include="Soenneker.Utils.Process" Version="11.0.1670" />
+    <PackageReference Include="Soenneker.Utils.Process" Version="11.0.1673" />
     <PackageReference Include="Soenneker.Utils.PooledStringBuilders" Version="11.0.55" />
   </ItemGroup>
 </Project>
