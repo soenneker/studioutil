@@ -28,8 +28,8 @@ jobs:
       run:
         shell: pwsh
     steps:
-      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
-      - uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1 # v5
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6
         with:
           global-json-file: global.json
       - name: Locate Visual Studio tools
@@ -67,6 +67,7 @@ jobs:
             'Add the VS_MARKETPLACE_TOKEN repository secret for the soenneker publisher, then rerun this workflow. The validated VSIX is available in the run artifacts.' >> $env:GITHUB_STEP_SUMMARY
             exit 0
           }
-          & $env:VSIX_PUBLISHER publish -payload src/StudioUtil/bin/Release/StudioUtil.vsix -publishManifest vs-publish.json -personalAccessToken $env:VS_MARKETPLACE_TOKEN
+          $publisher = ./build/Initialize-VsixPublisher.ps1 -Publisher $env:VSIX_PUBLISHER -OutputDirectory (Join-Path $env:RUNNER_TEMP "marketplace-publisher")
+          & $publisher publish -payload src/StudioUtil/bin/Release/StudioUtil.vsix -publishManifest vs-publish.json -personalAccessToken $env:VS_MARKETPLACE_TOKEN
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
           'Published StudioUtil ${{ steps.version.outputs.version }} to the Visual Studio Marketplace.' >> $env:GITHUB_STEP_SUMMARY
